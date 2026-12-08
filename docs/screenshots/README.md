@@ -129,12 +129,12 @@ Den relativt lave Silhouette Score indikerer, at grupperne ikke er tydeligt adsk
 ## 13 – Implementering af musikanbefalingssystemet (Issue #7)
 Funktionen `recommend_songs(track_name, artist, top_n=5)` søger efter en sang ud fra titel og kunstner uden forskel på store og små bogstaver. Hvis sangen ikke findes, returneres en besked. Hvis der findes flere udgivelser, vælges den med højest popularity.
 
-Vi finder derefter sange i samme cluster som den valgte sang og beregner Cosine Similarity mellem deres standardiserede featurevektorer. Kandidaterne sorteres efter faldende lighed. Udgaver med samme titel og kunstner som den valgte sang fjernes, og gentagne sangtitler udelades med `drop_duplicates(subset=["track_name"])`. Funktionen returnerer som standard op til fem anbefalinger med titel, kunstner og similarity-score.
+Vi finder derefter sange i samme cluster som den valgte sang og beregner Cosine Similarity mellem deres standardiserede featurevektorer. Kandidaterne sorteres efter faldende lighed. Udgaver med samme titel og kunstner som den valgte sang fjernes, og gentagne sangtitler udelades efter normalisering med `str.strip().str.casefold()` og `drop_duplicates(subset=["normalized_title"])`. Funktionen returnerer som standard op til fem anbefalinger med titel, kunstner og similarity-score.
 
 ![Anbefalingsfunktionen](13-anbefalingsfunktion.png)
 
 ### Håndtering af dubletter
-Under afprøvningen fandt vi 12 udgivelser af Feliz Cumpleaños Ferxxo af Feid med forskellige track_id. Derfor ændrede vi funktionen fra at kræve præcis ét match til automatisk at vælge den mest populære udgave. Vi fandt også, at It Wasn't Me optrådte to gange med forskellige kunstnerangivelser. Derfor fjernes gentagne titler efter sortering, så den kandidat med størst lighed beholdes. Begrænsningen er, at forskellige sange med samme titel også kan blive frasorteret, og at titelbaseret fjernelse af dubletter er følsom over for store og små bogstaver. Brugeren kan endnu ikke selv vælge mellem forskellige udgivelser af samme sang.
+Under afprøvningen fandt vi 12 udgivelser af Feliz Cumpleaños Ferxxo af Feid med forskellige track_id. Derfor ændrede vi funktionen fra at kræve præcis ét match til automatisk at vælge den mest populære udgave. Vi fandt også, at It Wasn't Me optrådte to gange med forskellige kunstnerangivelser. Derfor fjernes gentagne titler efter sortering, så den kandidat med størst lighed beholdes. Begrænsningen er, at forskellige sange med samme titel også kan blive frasorteret, selvom normaliseringen nu håndterer forskelle på store og små bogstaver samt mellemrum i starten og slutningen af titlen. Brugeren kan endnu ikke selv vælge mellem forskellige udgivelser af samme sang.
 
 ## 14 – Resultat af musikanbefalinger
 Vi afprøver funktionen med `recommend_songs("Feliz Cumpleaños Ferxxo", "Feid")`. Den valgte sang tilhører cluster 2. Resultatet viser fem forskellige sangtitler, sorteret efter faldende Cosine Similarity.
@@ -150,3 +150,18 @@ Vi afprøver funktionen med `recommend_songs("Feliz Cumpleaños Ferxxo", "Feid")
 | LA PLAYA | Nil Moliner | 0.961886 |
 
 Den oprindelige sang indgår ikke i resultatet, og der er ingen gentagne titler i denne test. De høje similarity-scorer viser stor retningsmæssig lighed mellem de standardiserede musikfeatures, men er ikke procentvise sandsynligheder for, at brugeren vil kunne lide sangene. Yderligere test med andre sange og ugyldigt input gennemføres i Issue #8.
+
+## 15 – Test af musikanbefalingssystemet (Issue #8)
+Vi afprøver funktionen med tre forskellige sange fra datasættet. Under den første test af Oblivion fandt vi to næsten identiske titler, Huysuz ve Tatlı Kadın og Huysuz Ve Tatlı Kadın. Vi forbedrede derfor dubletkontrollen ved at normalisere titlerne med `str.strip().str.casefold()` inden `drop_duplicates()`. Efter ændringen kørte vi alle tre tests igen.
+
+![Test med tre forskellige sange](15-test-musikanbefalinger.png)
+
+| Valgt sang | Kunstner | Antal anbefalinger | Højeste similarity | Laveste similarity | Resultat |
+| --- | --- | ---: | ---: | ---: | --- |
+| Feliz Cumpleaños Ferxxo | Feid | 5 | 0.989113 | 0.961886 | Bestået |
+| Romaria - Remasterizado | Renato Teixeira | 5 | 0.979908 | 0.975532 | Bestået |
+| Oblivion | Esteban Morgado | 5 | 0.962302 | 0.944633 | Bestået |
+
+Alle tre tests returnerer fem forskellige titler i faldende rækkefølge efter similarity-score, uden den valgte sang. I test 3 beholdes Huysuz ve Tatlı Kadın af Zeki Müren, mens den gentagne titel erstattes af Deus Resolve. Dette viser, at den forbedrede dubletkontrol virker i det konkrete eksempel.
+
+Testene viser, at funktionen returnerer anbefalinger med høj lighed i de valgte musikfeatures. Det er dog ikke i sig selv bevis for, at anbefalingerne matcher brugerens personlige smag. En test med ukendt sang og en nærmere kvalitativ vurdering mangler stadig.
