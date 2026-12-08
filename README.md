@@ -52,11 +52,11 @@ De tre kendte tests returnerer hver fem forskellige sangtitler rangeret efter li
 - [Officiel notebook](MusicMatchAI.ipynb)
 - [Problemformulering](docs/problemformulering.md)
 - [Datasæt](docs/dataset.md)
-- [Screenshots og forklaringer – 19 billeder](docs/screenshots/README.md)
+- [Screenshots og forklaringer – 20 billeder](docs/screenshots/README.md)
 
 ## Projektstatus
 
-Modellen og anbefalingsfunktionen er afprøvet i Colab. Den gemte GitHub-notebook er ifølge projektets afprøvning kørt fra start til slut. Streamlit-applikationen er testet lokalt og publiceret online; gennemgang med begge projektdeltagere og særskilt test af webapplikationens fejlhåndtering mangler fortsat at blive bekræftet.
+Modellen og anbefalingsfunktionen er afprøvet i Colab. Den gemte GitHub-notebook er ifølge projektets afprøvning kørt fra start til slut. Streamlit-applikationen er testet lokalt og publiceret online; gennemgang med begge projektdeltagere og test af CSV-filer med forkert struktur mangler fortsat at blive bekræftet. Afvisning af en ikke-CSV-fil er dokumenteret i screenshot 20.
 
 ## Streamlit webapp
 
