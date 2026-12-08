@@ -211,9 +211,13 @@ Applikationen viser fem anbefalinger med sangtitel, kunstner og afrundet audio-f
 Procentvisningen er en afrundet visning af lighedsscoren, ikke en sandsynlighed for, at brugeren vil kunne lide sangen. Screenshots dokumenterer det fungerende lokale brugerflow fra upload til anbefalinger. Applikationen er efterfølgende publiceret på [Streamlit Community Cloud](https://musicmatchai.streamlit.app/), og det normale onlineflow er bekræftet af Junes. Kontrasten i sidebaren kan forbedres.
 
 
-## 20 – Afvisning af ugyldig filtype (Issue #10)
-Vi forsøger at uploade `csvde.exe` i stedet for en CSV-fil. Uploadkomponenten afviser filen med beskeden `application/x-msdownload files are not allowed.` Det dokumenterer, at en ikke-tilladt filtype afvises med en synlig fejlbesked.
+## 20 – Fejlhåndtering ved ugyldig CSV (Issue #10)
+Vi uploader en CSV-fil, der mangler de nødvendige kolonner. Applikationen afviser datasættet og viser beskeden `This dataset can’t be used: Missing required columns:` efterfulgt af de manglende kolonner, herunder track_id, popularity og de ni musikfeatures.
 
-![Afvisning af ugyldig filtype](20-streamlit-fejlhaandtering.png)
+![Fejlhåndtering ved ugyldig CSV](20-streamlit-fejlhaandtering.png)
 
-Testen dokumenterer filtypevalidering, men ikke håndtering af en CSV-fil med manglende kolonner eller forkert indhold. En sådan test er endnu ikke dokumenteret.
+| Forventet resultat | Faktisk resultat | Status |
+| --- | --- | --- |
+| Ugyldig CSV afvises med en forståelig fejlbesked | Manglende kolonner vises i en fejlbesked | Bestået |
+
+Testen dokumenterer validering af datasættets struktur. En tidligere test viste også afvisning af en .exe-fil, men screenshot 20 er nu erstattet med dokumentation af CSV-testen.
