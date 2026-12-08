@@ -2,6 +2,12 @@
 
 MusicMatchAI er et Machine Learning-eksamensprojekt, der anbefaler musik ud fra sangenes musikalske egenskaber ved hjælp af K-Means Clustering og Cosine Similarity.
 
+## Prøv webapplikationen online
+
+**[Åbn MusicMatchAI](https://musicmatchai.streamlit.app/)**
+
+Webapplikationen er publiceret på Streamlit Community Cloud. Download [Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset), upload CSV-filen i sidebaren, vælg en sang og tryk på Find recommendations. Der kræves ingen lokal installation eller API-nøgle.
+
 ## Problem og formål
 
 Formålet er at hjælpe brugeren med at finde lignende sange ved at vælge en sang og kunstner. Systemet finder kandidater i samme cluster og returnerer op til fem anbefalinger rangeret efter lighed.
@@ -46,24 +52,24 @@ De tre kendte tests returnerer hver fem forskellige sangtitler rangeret efter li
 - [Officiel notebook](MusicMatchAI.ipynb)
 - [Problemformulering](docs/problemformulering.md)
 - [Datasæt](docs/dataset.md)
-- [Screenshots og forklaringer – 16 billeder](docs/screenshots/README.md)
+- [Screenshots og forklaringer – 19 billeder](docs/screenshots/README.md)
 
 ## Projektstatus
 
-Modellen og anbefalingsfunktionen er afprøvet i Colab. En samlet kørsel fra start til slut af den gemte GitHub-version og gennemgang med begge projektdeltagere skal fortsat bekræftes.
+Modellen og anbefalingsfunktionen er afprøvet i Colab. Den gemte GitHub-notebook er ifølge projektets afprøvning kørt fra start til slut. Streamlit-applikationen er testet lokalt og publiceret online; gennemgang med begge projektdeltagere og særskilt test af webapplikationens fejlhåndtering mangler fortsat at blive bekræftet.
 
 ## Streamlit webapp
 
-Start the interactive recommendation app locally:
+Start den interaktive webapplikation lokalt:
 
-1. Clone the repository and enter the project directory (or use your current checkout):
+1. Klon repositoryet og åbn projektmappen (eller brug din eksisterende kopi):
 
 ```bash
 git clone https://github.com/Junes2003/MusicMatchAI.git
 cd MusicMatchAI
 ```
 
-2. Create and activate a virtual environment, then install dependencies:
+2. Opret et virtuelt miljø og installer bibliotekerne:
 
 ```bash
 python -m venv .venv
@@ -73,10 +79,10 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-3. Download the Spotify Tracks Dataset described in [dataset documentation](docs/dataset.md), then start the app:
+3. Download Spotify Tracks Dataset som beskrevet i [datasætdokumentationen](docs/dataset.md), og start applikationen:
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Upload the CSV in the sidebar, search for a track, and select **Find recommendations**. The app removes missing rows and duplicate `track_id` values just like the notebook, trains K-Means with seven clusters, and ranks same-cluster songs by cosine similarity. It returns up to five distinct song titles. The dataset is not included in this repository.
+Upload CSV-filen i sidebaren, søg efter en sang, og vælg **Find recommendations**. Applikationen fjerner manglende værdier og gentagne `track_id`-værdier, træner K-Means med syv clusters og rangerer sange inden for samme cluster efter Cosine Similarity. Den returnerer op til fem forskellige sangtitler. Datasættet er ikke inkluderet i repositoryet.
