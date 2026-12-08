@@ -184,3 +184,28 @@ De tre kendte sange giver hver fem anbefalinger med forskellige titler, sorteret
 Feids Feliz Cumpleaños Ferxxo får blandt andet anbefalet Rude Boy Dreams og It Wasn't Me, hvilket viser, at systemet kan finde musik med lignende featureprofiler på tværs af kunstnere. Renato Teixeiras Romaria - Remasterizado får blandt andet anbefalet A Viagem og Andante, Andante, mens Esteban Morgados Oblivion får anbefalet Huysuz ve Tatlı Kadın og Tetap Setia. Resultaterne viser variation på tværs af kunstnere og sprog, men en høj similarity-score er ikke nødvendigvis ensbetydende med samme genre, lydoplevelse eller personlig præference. Der er ikke dokumenteret en lyttetest eller brugerundersøgelse, så den kvalitative vurdering er foreløbig og baseret på de viste anbefalinger og deres featurelighed.
 
 De fire konkrete funktionelle tests er bestået. Fremtidige forbedringer kan omfatte brugerfeedback, mere præcis identifikation af dubletter, valg mellem forskellige udgivelser og søgning med delvise sangtitler. En gennemgang af den anden projektdeltager og lagring af den seneste notebook på GitHub skal bekræftes, før opgaven formelt afsluttes.
+
+## 17 – Streamlit-webapplikation: Forside (Issue #10)
+Vi har udviklet en webbaseret demonstration af MusicMatchAI med Streamlit, så brugeren kan anvende anbefalingssystemet uden at skrive Python-kode. På forsiden uploades projektets Spotify Tracks CSV-fil via sidebaren. Applikationen anvender ni musikfeatures og syv clusters.
+
+![Streamlit-forside](17-streamlit-forside.png)
+
+## 18 – Valg af sang
+Efter upload viser applikationen, at 89.740 unikke tracks og syv clusters er klar. Brugeren vælger en sang og kunstner fra dropdown-menuen og trykker på Find recommendations. I eksemplet vælges Comedy af Gen Hoshino.
+
+![Valg af sang i Streamlit](18-streamlit-sangvalg.png)
+
+## 19 – Visning af musikanbefalinger
+Applikationen viser fem anbefalinger med sangtitel, kunstner og afrundet audio-feature similarity. Dermed præsenteres resultatet af anbefalingssystemet i en brugervenlig grænseflade.
+
+![Musikanbefalinger i Streamlit](19-streamlit-anbefalinger.png)
+
+| Anbefaling | Kunstner | Vist similarity |
+| --- | --- | ---: |
+| Skylight | Gramatik | 95 % |
+| Look For The Good (Single Version) | Jason Mraz | 93 % |
+| That Certain Female | Charlie Feathers | 93 % |
+| Monde de fous | Danakil | 93 % |
+| Blink 182 | Trille | 93 % |
+
+Procentvisningen er en afrundet visning af lighedsscoren, ikke en sandsynlighed for, at brugeren vil kunne lide sangen. Screenshots dokumenterer det fungerende lokale brugerflow fra upload til anbefalinger. Fejlhåndtering ved ugyldig CSV, kontrast i sidebaren og publicering online er endnu ikke verificeret i denne dokumentation.
