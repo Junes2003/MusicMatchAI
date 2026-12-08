@@ -113,3 +113,15 @@ Vi beregner gennemsnittet af de ni musikalske features for hvert cluster med `gr
 | 6 | Energisk instrumentalmusik | Høj instrumentalness (0.80) og energi (0.74) |
 
 Gruppernes navne er vores fortolkninger af gennemsnittene, ikke faste musikgenrer eller labels fra K-Means. Cluster-ID'erne i modellen med syv grupper kan ikke direkte sammenlignes med ID'erne i den tidligere model med fem grupper. De nye grupper giver mulighed for en mere nuanceret inddeling, men anbefalingernes kvalitet skal stadig undersøges særskilt.
+
+## 12 – Visualisering med PCA
+Vi bruger Principal Component Analysis (PCA) til at reducere de ni standardiserede musikfeatures til to dimensioner med `PCA(n_components=2)`. Hvert punkt repræsenterer en sang, og farven viser dens cluster. PCA bruges kun til visualisering og ændrer ikke den trænede K-Means-model.
+
+![Visualisering af de syv clusters med PCA](12-pca-visualisering.png)
+
+De to hovedkomponenter forklarer tilsammen 47,99 % af variansen i de standardiserede data. Grafen viser både grupperinger og overlap mellem clusters. Da 52,01 % af variansen ikke er repræsenteret i grafen, kan visualiseringen ikke alene afgøre, hvor godt grupperne er adskilt i de ni oprindelige dimensioner.
+
+## Konklusion på modellens evaluering (Issue #6)
+Vi har evalueret K-Means med Elbow Method og Silhouette Score samt visualiseret resultatet med PCA. Elbow-kurven har ikke et entydigt knæk, men flader mere ud omkring syv clusters. To clusters opnår den højeste Silhouette Score (0.2595), mens syv clusters opnår 0.1923 mod 0.1734 for vores oprindelige model med fem clusters. Vi vælger syv clusters som et kompromis mellem adskillelse og en mere nuanceret inddeling af musikken.
+
+Den relativt lave Silhouette Score indikerer, at grupperne ikke er tydeligt adskilt. PCA-visualiseringen viser også overlap, men bevarer kun 47,99 % af variansen. Sange kan derfor have lignende egenskaber på tværs af grupperne. Modellen tager ikke højde for individuelle brugeres musiksmag og bygger alene på de valgte musikfeatures. Vi kan ikke konkludere, at syv clusters giver bedre anbefalinger alene ud fra disse målinger. Anbefalingssystemets kvalitet skal undersøges særskilt i de næste issues.
