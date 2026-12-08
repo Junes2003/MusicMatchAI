@@ -125,3 +125,28 @@ De to hovedkomponenter forklarer tilsammen 47,99 % af variansen i de standardise
 Vi har evalueret K-Means med Elbow Method og Silhouette Score samt visualiseret resultatet med PCA. Elbow-kurven har ikke et entydigt knæk, men flader mere ud omkring syv clusters. To clusters opnår den højeste Silhouette Score (0.2595), mens syv clusters opnår 0.1923 mod 0.1734 for vores oprindelige model med fem clusters. Vi vælger syv clusters som et kompromis mellem adskillelse og en mere nuanceret inddeling af musikken.
 
 Den relativt lave Silhouette Score indikerer, at grupperne ikke er tydeligt adskilt. PCA-visualiseringen viser også overlap, men bevarer kun 47,99 % af variansen. Sange kan derfor have lignende egenskaber på tværs af grupperne. Modellen tager ikke højde for individuelle brugeres musiksmag og bygger alene på de valgte musikfeatures. Vi kan ikke konkludere, at syv clusters giver bedre anbefalinger alene ud fra disse målinger. Anbefalingssystemets kvalitet skal undersøges særskilt i de næste issues.
+
+## 13 – Implementering af musikanbefalingssystemet (Issue #7)
+Funktionen `recommend_songs(track_name, artist, top_n=5)` søger efter en sang ud fra titel og kunstner uden forskel på store og små bogstaver. Hvis sangen ikke findes, returneres en besked. Hvis der findes flere udgivelser, vælges den med højest popularity.
+
+Vi finder derefter sange i samme cluster som den valgte sang og beregner Cosine Similarity mellem deres standardiserede featurevektorer. Kandidaterne sorteres efter faldende lighed. Udgaver med samme titel og kunstner som den valgte sang fjernes, og gentagne sangtitler udelades med `drop_duplicates(subset=["track_name"])`. Funktionen returnerer som standard op til fem anbefalinger med titel, kunstner og similarity-score.
+
+![Anbefalingsfunktionen](13-anbefalingsfunktion.png)
+
+### Håndtering af dubletter
+Under afprøvningen fandt vi 12 udgivelser af Feliz Cumpleaños Ferxxo af Feid med forskellige track_id. Derfor ændrede vi funktionen fra at kræve præcis ét match til automatisk at vælge den mest populære udgave. Vi fandt også, at It Wasn't Me optrådte to gange med forskellige kunstnerangivelser. Derfor fjernes gentagne titler efter sortering, så den kandidat med størst lighed beholdes. Begrænsningen er, at forskellige sange med samme titel også kan blive frasorteret, og at titelbaseret fjernelse af dubletter er følsom over for store og små bogstaver. Brugeren kan endnu ikke selv vælge mellem forskellige udgivelser af samme sang.
+
+## 14 – Resultat af musikanbefalinger
+Vi afprøver funktionen med `recommend_songs("Feliz Cumpleaños Ferxxo", "Feid")`. Den valgte sang tilhører cluster 2. Resultatet viser fem forskellige sangtitler, sorteret efter faldende Cosine Similarity.
+
+![Resultat af musikanbefalinger](14-anbefalingsresultat.png)
+
+| Sang | Kunstner | Cosine Similarity |
+| --- | --- | ---: |
+| Rude Boy Dreams | The Skatalites | 0.989113 |
+| It Wasn't Me | Shaggy;Rik Rok | 0.980159 |
+| Elevated | Shubh | 0.979717 |
+| Take It All | Kado | 0.971590 |
+| LA PLAYA | Nil Moliner | 0.961886 |
+
+Den oprindelige sang indgår ikke i resultatet, og der er ingen gentagne titler i denne test. De høje similarity-scorer viser stor retningsmæssig lighed mellem de standardiserede musikfeatures, men er ikke procentvise sandsynligheder for, at brugeren vil kunne lide sangene. Yderligere test med andre sange og ugyldigt input gennemføres i Issue #8.
