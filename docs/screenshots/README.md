@@ -164,4 +164,23 @@ Vi afprøver funktionen med tre forskellige sange fra datasættet. Under den fø
 
 Alle tre tests returnerer fem forskellige titler i faldende rækkefølge efter similarity-score, uden den valgte sang. I test 3 beholdes Huysuz ve Tatlı Kadın af Zeki Müren, mens den gentagne titel erstattes af Deus Resolve. Dette viser, at den forbedrede dubletkontrol virker i det konkrete eksempel.
 
-Testene viser, at funktionen returnerer anbefalinger med høj lighed i de valgte musikfeatures. Det er dog ikke i sig selv bevis for, at anbefalingerne matcher brugerens personlige smag. En test med ukendt sang og en nærmere kvalitativ vurdering mangler stadig.
+Testene viser, at funktionen returnerer anbefalinger med høj lighed i de valgte musikfeatures. Det er dog ikke i sig selv bevis for, at anbefalingerne matcher brugerens personlige smag.
+
+## 16 – Test med ukendt sang
+Vi tester `recommend_songs("Ukendt sang 123", "Ukendt kunstner")` for at kontrollere, at funktionen håndterer en sang, der ikke findes i datasættet.
+
+![Test med ukendt sang](16-test-ukendt-sang.png)
+
+| Forventet resultat | Faktisk resultat | Status |
+| --- | --- | --- |
+| Sangen blev ikke fundet. | Sangen blev ikke fundet. | Bestået |
+
+Funktionen returnerer den forventede besked uden nedbrud i dette testtilfælde.
+
+## Konklusion på test af anbefalingssystemet (Issue #8)
+De tre kendte sange giver hver fem anbefalinger med forskellige titler, sorteret efter faldende Cosine Similarity. Testen med en ukendt sang giver den forventede fejlbesked. Testforløbet førte desuden til en forbedring af dubletkontrollen.
+
+### Kvalitativ vurdering
+Feids Feliz Cumpleaños Ferxxo får blandt andet anbefalet Rude Boy Dreams og It Wasn't Me, hvilket viser, at systemet kan finde musik med lignende featureprofiler på tværs af kunstnere. Renato Teixeiras Romaria - Remasterizado får blandt andet anbefalet A Viagem og Andante, Andante, mens Esteban Morgados Oblivion får anbefalet Huysuz ve Tatlı Kadın og Tetap Setia. Resultaterne viser variation på tværs af kunstnere og sprog, men en høj similarity-score er ikke nødvendigvis ensbetydende med samme genre, lydoplevelse eller personlig præference. Der er ikke dokumenteret en lyttetest eller brugerundersøgelse, så den kvalitative vurdering er foreløbig og baseret på de viste anbefalinger og deres featurelighed.
+
+De fire konkrete funktionelle tests er bestået. Fremtidige forbedringer kan omfatte brugerfeedback, mere præcis identifikation af dubletter, valg mellem forskellige udgivelser og søgning med delvise sangtitler. En gennemgang af den anden projektdeltager og lagring af den seneste notebook på GitHub skal bekræftes, før opgaven formelt afsluttes.
