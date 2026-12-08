@@ -56,7 +56,7 @@ De tre kendte tests returnerer hver fem forskellige sangtitler rangeret efter li
 
 ## Projektstatus
 
-Modellen og anbefalingsfunktionen er afprøvet i Colab. Den gemte GitHub-notebook er ifølge projektets afprøvning kørt fra start til slut. Streamlit-applikationen er testet lokalt og publiceret online; gennemgang med begge projektdeltagere og test af CSV-filer med forkert struktur mangler fortsat at blive bekræftet. Afvisning af en ikke-CSV-fil er dokumenteret i screenshot 20.
+Modellen og anbefalingsfunktionen er afprøvet i Colab. Den gemte GitHub-notebook er ifølge projektets afprøvning kørt fra start til slut. Streamlit-applikationen er testet lokalt og publiceret online; test af en CSV-fil med manglende kolonner er gennemført og dokumenteret i screenshot 20. Gennemgang med begge projektdeltagere udestår.
 
 ## Streamlit webapp
 
