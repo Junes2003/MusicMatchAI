@@ -51,3 +51,32 @@ De tre kendte tests returnerer hver fem forskellige sangtitler rangeret efter li
 ## Projektstatus
 
 Modellen og anbefalingsfunktionen er afprøvet i Colab. En samlet kørsel fra start til slut af den gemte GitHub-version og gennemgang med begge projektdeltagere skal fortsat bekræftes.
+
+## Streamlit webapp
+
+Start the interactive recommendation app locally:
+
+1. Clone the repository and enter the project directory (or use your current checkout):
+
+```bash
+git clone https://github.com/Junes2003/MusicMatchAI.git
+cd MusicMatchAI
+```
+
+2. Create and activate a virtual environment, then install dependencies:
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+3. Download the Spotify Tracks Dataset described in [dataset documentation](docs/dataset.md), then start the app:
+
+```bash
+streamlit run app.py
+```
+
+Upload the CSV in the sidebar, search for a track, and select **Find recommendations**. The app removes missing rows and duplicate `track_id` values just like the notebook, trains K-Means with seven clusters, and ranks same-cluster songs by cosine similarity. It returns up to five distinct song titles. The dataset is not included in this repository.
