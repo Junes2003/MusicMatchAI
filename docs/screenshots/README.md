@@ -183,7 +183,7 @@ De tre kendte sange giver hver fem anbefalinger med forskellige titler, sorteret
 ### Kvalitativ vurdering
 Feids Feliz Cumpleaños Ferxxo får blandt andet anbefalet Rude Boy Dreams og It Wasn't Me, hvilket viser, at systemet kan finde musik med lignende featureprofiler på tværs af kunstnere. Renato Teixeiras Romaria - Remasterizado får blandt andet anbefalet A Viagem og Andante, Andante, mens Esteban Morgados Oblivion får anbefalet Huysuz ve Tatlı Kadın og Tetap Setia. Resultaterne viser variation på tværs af kunstnere og sprog, men en høj similarity-score er ikke nødvendigvis ensbetydende med samme genre, lydoplevelse eller personlig præference. Der er ikke dokumenteret en lyttetest eller brugerundersøgelse, så den kvalitative vurdering er foreløbig og baseret på de viste anbefalinger og deres featurelighed.
 
-De fire konkrete funktionelle tests er bestået. Fremtidige forbedringer kan omfatte brugerfeedback, mere præcis identifikation af dubletter, valg mellem forskellige udgivelser og søgning med delvise sangtitler. En gennemgang af den anden projektdeltager og lagring af den seneste notebook på GitHub skal bekræftes, før opgaven formelt afsluttes.
+De fire konkrete funktionelle tests er bestået. Fremtidige forbedringer kan omfatte brugerfeedback, mere præcis identifikation af dubletter, valg mellem forskellige udgivelser og søgning med delvise sangtitler. Den seneste notebook er gemt på GitHub, og en samlet kørsel er bekræftet af Junes. Gennemgang af den anden projektdeltager udestår.
 
 ## 17 – Streamlit-webapplikation: Forside (Issue #10)
 Vi har udviklet en webbaseret demonstration af MusicMatchAI med Streamlit, så brugeren kan anvende anbefalingssystemet uden at skrive Python-kode. På forsiden uploades projektets Spotify Tracks CSV-fil via sidebaren. Applikationen anvender ni musikfeatures og syv clusters.
@@ -208,4 +208,12 @@ Applikationen viser fem anbefalinger med sangtitel, kunstner og afrundet audio-f
 | Monde de fous | Danakil | 93 % |
 | Blink 182 | Trille | 93 % |
 
-Procentvisningen er en afrundet visning af lighedsscoren, ikke en sandsynlighed for, at brugeren vil kunne lide sangen. Screenshots dokumenterer det fungerende lokale brugerflow fra upload til anbefalinger. Fejlhåndtering ved ugyldig CSV, kontrast i sidebaren og publicering online er endnu ikke verificeret i denne dokumentation.
+Procentvisningen er en afrundet visning af lighedsscoren, ikke en sandsynlighed for, at brugeren vil kunne lide sangen. Screenshots dokumenterer det fungerende lokale brugerflow fra upload til anbefalinger. Applikationen er efterfølgende publiceret på [Streamlit Community Cloud](https://musicmatchai.streamlit.app/), og det normale onlineflow er bekræftet af Junes. Kontrasten i sidebaren kan forbedres.
+
+
+## 20 – Afvisning af ugyldig filtype (Issue #10)
+Vi forsøger at uploade `csvde.exe` i stedet for en CSV-fil. Uploadkomponenten afviser filen med beskeden `application/x-msdownload files are not allowed.` Det dokumenterer, at en ikke-tilladt filtype afvises med en synlig fejlbesked.
+
+![Afvisning af ugyldig filtype](20-streamlit-fejlhaandtering.png)
+
+Testen dokumenterer filtypevalidering, men ikke håndtering af en CSV-fil med manglende kolonner eller forkert indhold. En sådan test er endnu ikke dokumenteret.
