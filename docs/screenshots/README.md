@@ -80,3 +80,36 @@ Vi træner modeller med 2 til 10 clusters og beregner Silhouette Score på en st
 
 ### Valg af antal clusters
 To clusters giver den højeste score, men vi vælger at gå videre med syv clusters som et kompromis mellem gruppedeling og en mere nuanceret inddeling af musikken. Syv har den højeste score blandt modellerne med mindst tre clusters, og Elbow Method viser en aftagende forbedring omkring syv. Scoren på 0.1923 er dog relativt lav og tyder på overlap mellem grupperne. Evalueringen dokumenterer ikke i sig selv kvaliteten af de endelige musikanbefalinger.
+
+## 10 – Træning af den endelige model
+På baggrund af evalueringen træner vi K-Means igen med `n_clusters=7`, `random_state=42` og `n_init=10`. Med `fit_predict(X_scaled)` opdaterer vi clusterkolonnen for alle 89.740 sange. Den tidligere model med fem clusters bevares i dokumentationen som udgangspunkt for evalueringen.
+
+![Træning af den endelige model](10-endelig-model.png)
+
+| Cluster | Antal sange |
+| --- | ---: |
+| 0 | 18.118 |
+| 1 | 20.205 |
+| 2 | 27.506 |
+| 3 | 6.206 |
+| 4 | 6.551 |
+| 5 | 1.045 |
+| 6 | 10.109 |
+| **I alt** | **89.740** |
+
+## 11 – Analyse af de syv clusters
+Vi beregner gennemsnittet af de ni musikalske features for hvert cluster med `groupby("cluster")[features].mean().round(2)`. På den måde kan vi fortolke grupperne ud fra deres musikalske egenskaber på den oprindelige måleskala.
+
+![Analyse af de syv clusters](11-endelig-clusteranalyse.png)
+
+| Cluster | Fortolkning | Kendetegn |
+| --- | --- | --- |
+| 0 | Rolig og akustisk musik | Lav energi (0.37), høj acousticness (0.69) |
+| 1 | Energisk og hurtig musik | Høj energi (0.82), tempo på 139.66 BPM |
+| 2 | Positiv og dansevenlig musik | Danceability på 0.71 og valence på 0.70 |
+| 3 | Musik med livepræg | Høj liveness (0.75) og energi (0.75) |
+| 4 | Rolig akustisk instrumentalmusik | Lav energi (0.17), høj acousticness (0.86) og instrumentalness (0.78) |
+| 5 | Taledomineret lyd | Høj speechiness (0.85) og acousticness (0.75) |
+| 6 | Energisk instrumentalmusik | Høj instrumentalness (0.80) og energi (0.74) |
+
+Gruppernes navne er vores fortolkninger af gennemsnittene, ikke faste musikgenrer eller labels fra K-Means. Cluster-ID'erne i modellen med syv grupper kan ikke direkte sammenlignes med ID'erne i den tidligere model med fem grupper. De nye grupper giver mulighed for en mere nuanceret inddeling, men anbefalingernes kvalitet skal stadig undersøges særskilt.
